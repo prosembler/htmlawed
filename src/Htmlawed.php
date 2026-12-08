@@ -9,9 +9,8 @@
  * A class wrapper for the htmLawed library.
  */
 class Htmlawed {
-    /// Methods ///
 
-    public static $defaultConfig = [
+    public static array $defaultConfig = [
         'anti_link_spam' => ['`.`', ''],
         'balance' => 1,
         'cdata' => 3,
@@ -27,7 +26,7 @@ class Htmlawed {
         'valid_xhtml' => 0,
     ];
 
-    public static $defaultSpec = [
+    public static array $defaultSpec = [
         'object=-classid-type, -codebase',
         'embed=type(oneof=application/x-shockwave-flash)'
     ];
@@ -35,13 +34,13 @@ class Htmlawed {
     /**
      * Filters a string of html with the htmLawed library.
      *
-     * @param string $html The text to filter.
-     * @param array|null $config Config settings for the array.
-     * @param string|array|null $spec A specification to further limit the allowed attribute values in the html.
+     * @param ?string $html The text to filter.
+     * @param ?array $config Config settings for the array.
+     * @param ?string|array $spec A specification to further limit the allowed attribute values in the html.
      * @return string Returns the filtered html.
      * @see http://www.bioinformatics.org/phplabware/internal_utilities/htmLawed/htmLawed_README.htm
      */
-    public static function filter($html, array $config = null, $spec = null) {
+    public static function filter(?string $html, ?array $config = null, $spec = null): string {
         require_once __DIR__.'/htmLawed/htmLawed.php';
 
         if ($config === null) {
@@ -67,8 +66,8 @@ class Htmlawed {
      * @return string Returns the filtered html.
      * @see Htmlawed::filter().
      */
-    public static function filterRSS($html) {
-        $config = array(
+    public static function filterRSS($html): string {
+        $config = [
             'anti_link_spam' => ['`.`', ''],
             'comment' => 1,
             'cdata' => 3,
@@ -78,13 +77,10 @@ class Htmlawed {
             'keep_bad' => 0,
             'schemes' => 'classid:clsid; href: aim, feed, file, ftp, gopher, http, https, irc, mailto, news, nntp, sftp, ssh, telnet; style: nil; *:file, http, https', // clsid allowed in class
             'valid_xhtml' => 1,
-            'balance' => 1
-        );
+            'balance' => 1,
+        ];
         $spec = static::$defaultSpec;
-
-        $result = static::filter($html, $config, $spec);
-
-        return $result;
+        return static::filter($html, $config, $spec);
     }
 }
- 
+
